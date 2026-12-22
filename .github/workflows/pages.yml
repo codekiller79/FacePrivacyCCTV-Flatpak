@@ -22,6 +22,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Instalar Flatpak
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak
+      - name: Verificar assinatura GPG do repositorio
+        run: |
+          flatpak remote-add --user --if-not-exists \
+            --gpg-import=faceprivacy-flatpak.gpg local "file://$PWD"
+          flatpak remote-ls --user local > /dev/null
+          echo "Assinatura do repositorio verificada."
       - uses: actions/configure-pages@v5
       - name: Preparar conteudo publico
         run: |
