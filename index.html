@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacePrivacy CCTV · Flatpak</title>
+<meta name="description" content="Instalação do FacePrivacy CCTV 2.1.7 via repositório Flatpak assinado.">
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #121722; --panel2: #171e2b; --border: #232c3d;
+    --text: #d7deea; --muted: #94a0b8; --accent: #4f8cff; --green: #35d07f;
+    --red: #ff5b6e; --yellow: #ffd166;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 18px 24px; border-bottom: 1px solid var(--border); background: var(--panel);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header img { width: 42px; height: 42px; }
+  header .brand { font-weight: 700; font-size: 1.05rem; }
+  header nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
+  header nav a { color: var(--muted); }
+  .lang { display: flex; gap: 6px; margin-left: 8px; }
+  .lang button {
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 9px; cursor: pointer; font-size: .8rem;
+  }
+  .lang button.active { color: #fff; border-color: var(--accent); background: #1b2740; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+  .hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: 0 0 10px; }
+  .hero p.lead { color: var(--muted); font-size: 1.05rem; margin: 0 0 20px; }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem;
+    border: 1px solid var(--border); color: var(--muted); margin-right: 6px;
+  }
+  .badge.ok { color: var(--green); border-color: #1f5c3d; }
+  .buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .button {
+    display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600;
+    border: 1px solid var(--accent); color: #fff; background: #1b335c;
+  }
+  .button:hover { background: #23427a; text-decoration: none; }
+  .button.secondary { background: transparent; color: var(--accent); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px; margin-top: 22px;
+  }
+  h2 { font-size: 1.25rem; margin: 0 0 14px; }
+  h3 { font-size: 1rem; margin: 18px 0 8px; }
+  pre {
+    background: #0a0d13; border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: .92rem;
+  }
+  code { font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+  ul.features { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+  ul.features li::before { content: "•"; color: var(--green); margin-right: 8px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; width: 34%; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .gallery figure { margin: 0; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .gallery img { display: block; width: 100%; height: auto; }
+  .gallery figcaption { padding: 8px 12px; color: var(--muted); font-size: .85rem; }
+  .note { color: var(--muted); font-size: .9rem; }
+  .warn { color: var(--yellow); }
+  footer { border-top: 1px solid var(--border); color: var(--muted); padding: 24px; text-align: center; font-size: .85rem; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    ul.features { grid-template-columns: 1fr; }
+    header nav { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://raw.githubusercontent.com/codekiller79/FacePrivacyCCTV-Downloads/main/assets/logo.png" alt="FacePrivacy CCTV">
+  <span class="brand">FacePrivacy CCTV</span>
+  <nav>
+    <a href="#install" data-pt="Instalar" data-en="Install" data-es="Instalar">Instalar</a>
+    <a href="#features" data-pt="Funcionalidades" data-en="Features" data-es="Funciones">Funcionalidades</a>
+    <a href="#requirements" data-pt="Requisitos" data-en="Requirements" data-es="Requisitos">Requisitos</a>
+    <a href="#screenshots" data-pt="Capturas" data-en="Screenshots" data-es="Capturas">Capturas</a>
+  </nav>
+  <div class="lang">
+    <button type="button" data-lang="pt" class="active">PT</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1 data-pt="FacePrivacy CCTV 2.1.7 para Linux" data-en="FacePrivacy CCTV 2.1.7 for Linux" data-es="FacePrivacy CCTV 2.1.7 para Linux">FacePrivacy CCTV 2.1.7 para Linux</h1>
+      <p class="lead" data-pt="Anonimização seletiva de videovigilância com decisão humana obrigatória. Todo o processamento de vídeo é local." data-en="Selective CCTV anonymisation with mandatory human decisions. All video processing is local." data-es="Anonimización selectiva de videovigilancia con decisión humana obligatoria. Todo el procesamiento de vídeo es local.">Anonimização seletiva de videovigilância com decisão humana obrigatória. Todo o processamento de vídeo é local.</p>
+      <span class="badge ok">Flatpak 2.1.7</span>
+      <span class="badge">GPG D76AE460…BC56</span>
+      <span class="badge" data-pt="Fora do Flathub" data-en="Not on Flathub" data-es="Fuera de Flathub">Fora do Flathub</span>
+      <div class="buttons">
+        <a class="button" href="faceprivacy.flatpakrepo" data-pt="Descarregar .flatpakrepo" data-en="Download .flatpakrepo" data-es="Descargar .flatpakrepo">Descarregar .flatpakrepo</a>
+        <a class="button secondary" href="https://github.com/codekiller79/FacePrivacyCCTV-Downloads">GitHub</a>
+      </div>
+    </div>
+    <figure class="gallery" style="grid-template-columns:1fr">
+      <img src="https://raw.githubusercontent.com/codekiller79/FacePrivacyCCTV-Downloads/main/assets/screenshots/main-window.png" alt="FacePrivacy CCTV main window">
+    </figure>
+  </section>
+
+  <section class="card" id="install">
+    <h2 data-pt="Instalação" data-en="Installation" data-es="Instalación">Instalação</h2>
+    <p data-pt="Adicione o repositório assinado e instale a aplicação:" data-en="Add the signed repository and install the application:" data-es="Añada el repositorio firmado e instale la aplicación:">Adicione o repositório assinado e instale a aplicação:</p>
+    <pre><code>flatpak remote-add --user --if-not-exists faceprivacycctv \
+  https://codekiller79.github.io/FacePrivacyCCTV-Flatpak/faceprivacy.flatpakrepo
+flatpak install --user faceprivacycctv io.github.codekiller79.FacePrivacyCCTV</code></pre>
+    <h3 data-pt="Atualização" data-en="Update" data-es="Actualización">Atualização</h3>
+    <pre><code>flatpak update --user io.github.codekiller79.FacePrivacyCCTV</code></pre>
+    <p class="note" data-pt="O repositório é verificado por assinatura GPG. Não está no Flathub nem no Bazaar." data-en="The repository is verified with a GPG signature. It is not on Flathub or Bazaar." data-es="El repositorio se verifica con firma GPG. No está en Flathub ni en Bazaar.">O repositório é verificado por assinatura GPG. Não está no Flathub nem no Bazaar.</p>
+  </section>
+
+  <section class="card" id="features">
+    <h2 data-pt="Funcionalidades" data-en="Features" data-es="Funciones">Funcionalidades</h2>
+    <ul class="features">
+      <li data-pt="Anonimização de rostos" data-en="Face anonymisation" data-es="Anonimización de rostros">Anonimização de rostos</li>
+      <li data-pt="Anonimização de matrículas" data-en="Licence-plate anonymisation" data-es="Anonimización de matrículas">Anonimização de matrículas</li>
+      <li data-pt="Decisão humana por trajetória" data-en="Human decision per trajectory" data-es="Decisión humana por trayectoria">Decisão humana por trajetória</li>
+      <li data-pt="Exportação H.264 verificada" data-en="Verified H.264 export" data-es="Exportación H.264 verificada">Exportação H.264 verificada</li>
+      <li data-pt="Magic Brush com seguimento" data-en="Magic Brush with tracking" data-es="Magic Brush con seguimiento">Magic Brush com seguimento</li>
+      <li data-pt="Laboratório Forense de Imagem" data-en="Forensic Image Lab" data-es="Laboratorio Forense de Imagen">Laboratório Forense de Imagem</li>
+      <li data-pt="Pesquisa facial experimental" data-en="Experimental face search" data-es="Búsqueda facial experimental">Pesquisa facial experimental</li>
+      <li data-pt="Pesquisa visual por roupa, cores e veículos" data-en="Visual search by clothing, colours and vehicles" data-es="Búsqueda visual por ropa, colores y vehículos">Pesquisa visual por roupa, cores e veículos</li>
+      <li data-pt="Super-resolução IA local" data-en="Local AI super-resolution" data-es="Superresolución IA local">Super-resolução IA local</li>
+      <li data-pt="Interface em PT, EN e ES" data-en="Interface in PT, EN and ES" data-es="Interfaz en PT, EN y ES">Interface em PT, EN e ES</li>
+    </ul>
+  </section>
+
+  <section class="card" id="requirements">
+    <h2 data-pt="Requisitos" data-en="Requirements" data-es="Requisitos">Requisitos</h2>
+    <table>
+      <tr><th data-pt="Sistema" data-en="System" data-es="Sistema">Sistema</th><td>Linux x86_64 (Bazzite/Fedora)</td></tr>
+      <tr><th>Flatpak</th><td>Flatpak 1.18+</td></tr>
+      <tr><th>Runtime</th><td>org.freedesktop.Platform 26.08</td></tr>
+      <tr><th data-pt="Disco" data-en="Disk" data-es="Disco">Disco</th><td data-pt="≈564 MB instalados" data-en="≈564 MB installed" data-es="≈564 MB instalados">≈564 MB instalados</td></tr>
+      <tr><th data-pt="Rede" data-en="Network" data-es="Red">Rede</th><td data-pt="Só para ativação de licença e atualizações; o vídeo é processado localmente" data-en="Only for licence activation and updates; video is processed locally" data-es="Solo para activación de licencia y actualizaciones; el vídeo se procesa localmente">Só para ativação de licença e atualizações; o vídeo é processado localmente</td></tr>
+      <tr><th data-pt="Licença" data-en="License" data-es="Licencia">Licença</th><td data-pt="Proprietária (LicenseRef-proprietary)" data-en="Proprietary (LicenseRef-proprietary)" data-es="Propietaria (LicenseRef-proprietary)">Proprietária (LicenseRef-proprietary)</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="screenshots">
+    <h2 data-pt="Capturas reais" data-en="Real screenshots" data-es="Capturas reales">Capturas reais</h2>
+    <div class="gallery">
+      <figure>
+        <img src="https://raw.githubusercontent.com/codekiller79/FacePrivacyCCTV-Downloads/main/assets/screenshots/visual-search.png" alt="Visual forensic search">
+        <figcaption data-pt="Pesquisa forense visual" data-en="Visual forensic search" data-es="Búsqueda forense visual">Pesquisa forense visual</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/codekiller79/FacePrivacyCCTV-Downloads/main/assets/screenshots/forensic-lab-ai.png" alt="Forensic lab with AI super-resolution">
+        <figcaption data-pt="Laboratório Forense com super-resolução IA" data-en="Forensic Lab with AI super-resolution" data-es="Laboratorio Forense con superresolución IA">Laboratório Forense com super-resolução IA</figcaption>
+      </figure>
+      <figure>
+        <img src="https://raw.githubusercontent.com/codekiller79/FacePrivacyCCTV-Downloads/main/assets/screenshots/face-search.png" alt="Face search dialog">
+        <figcaption data-pt="Pesquisa facial experimental" data-en="Experimental face search" data-es="Búsqueda facial experimental">Pesquisa facial experimental</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-pt="Privacidade e licença" data-en="Privacy and license" data-es="Privacidad y licencia">Privacidade e licença</h2>
+    <p data-pt="O software é proprietário e o processamento de vídeo é local. As funcionalidades de IA são auxiliares: as decisões de anonimização pertencem sempre ao operador. A semelhança facial e as cores estimadas não provam identidade." data-en="The software is proprietary and video processing is local. AI features are assistants: anonymisation decisions always belong to the operator. Face similarity and estimated colours do not prove identity." data-es="El software es propietario y el procesamiento de vídeo es local. Las funciones de IA son auxiliares: las decisiones de anonimización pertenecen siempre al operador. La similitud facial y los colores estimados no prueban identidad.">O software é proprietário e o processamento de vídeo é local. As funcionalidades de IA são auxiliares: as decisões de anonimização pertencem sempre ao operador. A semelhança facial e as cores estimadas não provam identidade.</p>
+    <p class="note" data-pt="O software ajuda a reduzir a exposição de dados pessoais, mas não é automaticamente conforme com o RGPD nem garante anonimização perfeita. A apreciação jurídica é do operador." data-en="The software helps reduce personal-data exposure, but it is not automatically GDPR-compliant and does not guarantee perfect anonymisation. Legal assessment is the operator's." data-es="El software ayuda a reducir la exposición de datos personales, pero no es automáticamente conforme al RGPD ni garantiza una anonimización perfecta. La evaluación jurídica es del operador.">O software ajuda a reduzir a exposição de dados pessoais, mas não é automaticamente conforme com o RGPD nem garante anonimização perfeita. A apreciação jurídica é do operador.</p>
+  </section>
+</main>
+
+<footer>
+  <span data-pt="FacePrivacy CCTV · Marco Serra · Repositório Flatpak assinado" data-en="FacePrivacy CCTV · Marco Serra · Signed Flatpak repository" data-es="FacePrivacy CCTV · Marco Serra · Repositorio Flatpak firmado">FacePrivacy CCTV · Marco Serra · Repositório Flatpak assinado</span>
+</footer>
+
+<script>
+  const LANGS = ["pt", "en", "es"];
+  const HTML_LANG = { pt: "pt-PT", en: "en", es: "es" };
+  function setLang(lang) {
+    if (!LANGS.includes(lang)) lang = "pt";
+    document.documentElement.lang = HTML_LANG[lang];
+    document.querySelectorAll("[data-" + lang + "]").forEach(function (el) {
+      el.innerHTML = el.getAttribute("data-" + lang);
+    });
+    document.querySelectorAll(".lang button").forEach(function (button) {
+      button.classList.toggle("active", button.getAttribute("data-lang") === lang);
+    });
+    try { localStorage.setItem("faceprivacy-lang", lang); } catch (error) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function (button) {
+    button.addEventListener("click", function () { setLang(button.getAttribute("data-lang")); });
+  });
+  try { setLang(localStorage.getItem("faceprivacy-lang") || "pt"); } catch (error) { setLang("pt"); }
+</script>
+</body>
+</html>
